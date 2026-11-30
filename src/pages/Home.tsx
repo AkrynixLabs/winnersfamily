@@ -4,6 +4,7 @@ import './Home.css'
 
 // Hero background video. The poster is the video's own first frame (same size and
 // position), so the hero looks ready at once and simply starts moving when playback begins.
+// The file is downloaded in full before it plays (see below), so it never stalls mid-clip.
 const HERO_VIDEO = '/videos/school-video.mp4'
 const HERO_FIRST_FRAME = '/videos/school-video-first-frame.webp'
 
@@ -72,12 +73,41 @@ function Home() {
     () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
 
-  // Start the hero video as soon as the browser can, on every load and refresh.
+  // Download the whole video first, then play it from memory. Playing while it streams
+  // makes this high-bitrate clip pause whenever playback catches up with the download;
+  // from memory it plays and loops without a single stop. Until then the first-frame
+  // poster is shown. The download goes through the HTTP cache, so repeat visits are instant.
+  const [videoSrc, setVideoSrc] = useState<string>()
+  useEffect(() => {
+    const controller = new AbortController()
+    let objectUrl: string | undefined
+    fetch(HERO_VIDEO, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        // arrayBuffer() + new Blob() rather than res.blob(), which fails for large
+        // files in some browser setups
+        return res.arrayBuffer()
+      })
+      .then((bytes) => {
+        objectUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }))
+        setVideoSrc(objectUrl)
+      })
+      .catch(() => {
+        // fall back to streaming the file directly
+        if (!controller.signal.aborted) setVideoSrc(HERO_VIDEO)
+      })
+    return () => {
+      controller.abort()
+      if (objectUrl) URL.revokeObjectURL(objectUrl)
+    }
+  }, [])
+
+  // Start the hero video as soon as it is ready, on every load and refresh.
   // autoPlay alone can be skipped (e.g. after a refresh or by power-saving modes),
   // so play() is also called directly once data arrives.
   useEffect(() => {
     const v = videoRef.current
-    if (!v || !playing) return
+    if (!v || !videoSrc || !playing) return
     const start = () => {
       if (v.paused) v.play().catch(() => {})
     }
@@ -88,13 +118,13 @@ function Home() {
       v.removeEventListener('loadeddata', start)
       v.removeEventListener('canplay', start)
     }
-  }, [playing])
+  }, [videoSrc, playing])
 
   function toggleVideo() {
     const v = videoRef.current
     if (!v) return
     if (v.paused) {
-      v.play()
+      v.play().catch(() => {})
       setPlaying(true)
     } else {
       v.pause()
@@ -130,7 +160,7 @@ function Home() {
             <video
               ref={videoRef}
               className="hero__video"
-              src={HERO_VIDEO}
+              src={videoSrc}
               poster={HERO_FIRST_FRAME}
               autoPlay={playing}
               muted
