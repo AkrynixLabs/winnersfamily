@@ -5,8 +5,10 @@ import './Home.css'
 // Hero background video. The poster is the video's own first frame (same size and
 // position), so the hero looks ready at once and simply starts moving when playback begins.
 // The file is downloaded in full before it plays (see below), so it never stalls mid-clip.
-const HERO_VIDEO = '/videos/school-video.mp4'
-const HERO_FIRST_FRAME = '/videos/school-video-first-frame.webp'
+// hero-video.mp4: the footage cropped from the original portrait clip (1020x538, H.264,
+// no audio, ~2.6 MB). Re-encode from the source rather than editing it.
+const HERO_VIDEO = '/videos/hero-video.mp4'
+const HERO_FIRST_FRAME = '/videos/hero-first-frame.webp'
 
 // "Life at WFS" grid: high-resolution photos only (first one is the large feature tile)
 const PHOTO_STRIP = [
@@ -154,21 +156,17 @@ function Home() {
       {/* ── Hero ── */}
       <section className="hero">
         <div className="hero__bg" aria-hidden="true">
-          {/* The video file is portrait with the footage in a band across the middle;
-              the frame crops to just that band so no black bars show at any size. */}
-          <div className="hero__video-frame">
-            <video
-              ref={videoRef}
-              className="hero__video"
-              src={videoSrc}
-              poster={HERO_FIRST_FRAME}
-              autoPlay={playing}
-              muted
-              loop
-              playsInline
-              preload="auto"
-            />
-          </div>
+          <video
+            ref={videoRef}
+            className="hero__video"
+            src={videoSrc}
+            poster={HERO_FIRST_FRAME}
+            autoPlay={playing}
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
           <div className="hero__overlay" />
         </div>
 
