@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState, type FocusEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import './Layout.css'
 
 interface NavChild {
@@ -43,9 +43,34 @@ const NAV_LINKS: NavEntry[] = [
   { to: '/news', label: 'News' },
 ]
 
+// Browser-tab title for each page (read first by screen readers on every page change)
+const PAGE_TITLES: Record<string, string> = {
+  '/': 'Winners Family School | Crèche to JHS in Bulemin-Gbawe, Accra',
+  '/about/mission-vision': 'Mission & Vision',
+  '/about/history': 'Our History',
+  '/about/team': 'Our Team',
+  '/academics': 'Academics',
+  '/academics/early-years': 'Early Years',
+  '/academics/primary': 'Primary School',
+  '/academics/jhs': 'Junior High School',
+  '/academics/staff': 'Our Staff',
+  '/admissions': 'Admissions',
+  '/admissions/apply': 'Apply',
+  '/gallery': 'Gallery',
+  '/news': 'News & Events',
+  '/contact': 'Contact Us',
+}
+
+const menuId = (label: string) => `nav-menu-${label.toLowerCase()}`
+
 function Layout() {
   const [navOpen, setNavOpen] = useState(false)
-  const close = () => setNavOpen(false)
+  // Which desktop dropdown is open by click/keyboard (hover opens them too, via CSS)
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
+  const close = () => {
+    setNavOpen(false)
+    setOpenMenu(null)
+  }
   const { pathname, hash } = useLocation()
   // The page you land on (or refresh) shows straight away; only later page changes fade in.
   const [firstPath] = useState(pathname)
@@ -62,7 +87,27 @@ function Layout() {
       return
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname, hash])
+    // After moving to another page, put keyboard/screen-reader focus at the start of the
+    // new content (otherwise it stays on the link in the old page's menu or footer).
+    if (hasNavigated) document.getElementById('main')?.focus({ preventScroll: true })
+  }, [pathname, hash, hasNavigated])
+
+  useEffect(() => {
+    const title = PAGE_TITLES[pathname]
+    document.title = !title ? 'Winners Family School' : pathname === '/' ? title : `${title} | Winners Family School`
+  }, [pathname])
+
+  // Dropdown keyboard support: Escape closes and returns focus to the menu button;
+  // moving focus out of the menu closes it.
+  const onMenuKeyDown = (label: string) => (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape' && openMenu === label) {
+      setOpenMenu(null)
+      e.currentTarget.querySelector<HTMLButtonElement>('button')?.focus()
+    }
+  }
+  const onMenuBlur = (e: FocusEvent<HTMLDivElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpenMenu(null)
+  }
 
   // Close the mobile menu with Escape
   useEffect(() => {
@@ -92,14 +137,26 @@ function Layout() {
           <nav className="site-nav" aria-label="Main navigation">
             {NAV_LINKS.map((link) =>
               link.children ? (
-                <div className="site-nav__item site-nav__item--dropdown" key={link.label}>
-                  <button type="button" className="site-nav__link site-nav__link--dropdown" aria-haspopup="true">
+                <div
+                  className={`site-nav__item site-nav__item--dropdown${openMenu === link.label ? ' is-open' : ''}`}
+                  key={link.label}
+                  onKeyDown={onMenuKeyDown(link.label)}
+                  onBlur={onMenuBlur}
+                  onMouseLeave={() => setOpenMenu(null)}
+                >
+                  <button
+                    type="button"
+                    className="site-nav__link site-nav__link--dropdown"
+                    aria-expanded={openMenu === link.label}
+                    aria-controls={menuId(link.label)}
+                    onClick={() => setOpenMenu(openMenu === link.label ? null : link.label)}
+                  >
                     {link.label}
                     <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="site-nav__dropdown-chevron" aria-hidden="true">
                       <path d="M2.5 4.5L6 8l3.5-3.5" />
                     </svg>
                   </button>
-                  <div className="site-nav__dropdown-menu">
+                  <div className="site-nav__dropdown-menu" id={menuId(link.label)}>
                     {link.children.map((child) => (
                       <NavLink key={child.to} to={child.to} className={navClass} onClick={close}>
                         {child.label}
@@ -169,7 +226,7 @@ function Layout() {
         </div>
       </header>
 
-      <main id="main" key={pathname} className={hasNavigated ? 'page-enter' : undefined}>
+      <main id="main" tabIndex={-1} key={pathname} className={hasNavigated ? 'page-enter' : undefined}>
         <Outlet />
       </main>
 
@@ -179,14 +236,14 @@ function Layout() {
           <div className="site-footer__grid">
             <div>
               <img src="/emblem-web.png?v=4" alt="Winners Family School emblem" className="footer-brand__logo" width="160" height="107" />
-              <h3 className="footer-brand__name">Winners Family School</h3>
+              <p className="footer-brand__name">Winners Family School</p>
               <p className="footer-brand__desc">
                 Building excellence in education since 2008, rooted in discipline, power, and knowledge.
               </p>
             </div>
 
             <div>
-              <h4 className="footer-col__heading">Quick Links</h4>
+              <h2 className="footer-col__heading">Quick Links</h2>
               <ul className="footer-col__links">
                 <li><NavLink to="/about/team">About Us</NavLink></li>
                 <li><NavLink to="/academics">Academics</NavLink></li>
@@ -196,34 +253,42 @@ function Layout() {
             </div>
 
             <div>
-              <h4 className="footer-col__heading">School</h4>
+              <h2 className="footer-col__heading">School</h2>
               <ul className="footer-col__links">
                 <li><NavLink to="/news">News & Events</NavLink></li>
-                <li><a href="#">Portal Login</a></li>
-                <li><a href="#">Calendar</a></li>
-                <li><a href="#">Policies</a></li>
+                <li><NavLink to="/admissions/apply">Apply Online</NavLink></li>
+                <li>
+                  <a href="https://www.winnersfamilyschool.site/" target="_blank" rel="noreferrer">
+                    Portal Login<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+                <li><NavLink to="/contact">Contact Us</NavLink></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="footer-col__heading">Contact</h4>
+              <h2 className="footer-col__heading">Contact</h2>
               <div className="footer-col__contact-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                   <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
                 </svg>
                 <span>Bulemin - Gbawe<br />Accra, Ghana</span>
               </div>
               <div className="footer-col__contact-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                   <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328z"/>
                 </svg>
-                <span>0244770553<br />0243263959</span>
+                <span>
+                  <a href="tel:+233244770553">0244770553</a>
+                  <br />
+                  <a href="tel:+233243263959">0243263959</a>
+                </span>
               </div>
               <div className="footer-col__contact-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                   <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.558L0 4.697zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757zm3.436-.586L16 11.801V4.697l-5.803 3.546z"/>
                 </svg>
-                <span>winnersfamilyschool123@gmail.com</span>
+                <span><a href="mailto:winnersfamilyschool123@gmail.com">winnersfamilyschool123@gmail.com</a></span>
               </div>
             </div>
           </div>

@@ -128,7 +128,7 @@ function News() {
                 </div>
                 <div className="event-item__divider" />
                 <div>
-                  <h4>{ev.title}</h4>
+                  <h3>{ev.title}</h3>
                   <p>{ev.desc}</p>
                 </div>
               </div>

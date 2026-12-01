@@ -48,7 +48,7 @@
 .intake-card__icon--pink { background: var(--pink-muted); }
 .intake-card__icon--blue { background: #E3F0FF; }
 
-.intake-card h4 { margin: 0 0 2px; font-size: 15px; }
+.intake-card h3 { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
 .intake-card p { font-size: 13px; color: var(--text-light); margin: 0; }
 
 /* ── Steps ───────────────────────────────────────────── */
@@ -105,7 +105,7 @@
 .step-card__num--blue { background: var(--blue); color: #fff; }
 .step-card__num--blue-deep { background: var(--blue-deep); color: #fff; }
 
-.step-card h4 { font-size: 15px; margin-bottom: 8px; }
+.step-card h3 { font-size: 15px; margin-bottom: 8px; font-weight: 600; }
 .step-card p { font-size: 14px; color: var(--text-light); margin: 0; }
 
 /* ── Requirements ────────────────────────────────────── */

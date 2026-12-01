@@ -155,7 +155,7 @@
 .contact-info-card__icon--yellow { background: var(--yellow-muted); }
 .contact-info-card__icon--pink { background: var(--pink-muted); }
 
-.contact-info-card h4 { margin: 0 0 6px; font-size: 15px; }
+.contact-info-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
 .contact-info-card p, .contact-info-card a {
   font-size: 14px;
   color: var(--text-light);
@@ -228,7 +228,7 @@
 .form-error {
   margin-top: 16px;
   font-size: 14px;
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 .form-note {

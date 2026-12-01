@@ -79,7 +79,7 @@ function Contact() {
               <div className="contact-info-card">
                 <div className="contact-info-card__icon contact-info-card__icon--blue">📍</div>
                 <div>
-                  <h4>Location</h4>
+                  <h3>Location</h3>
                   <p>Winners Family School</p>
                   <p>Bulemin - Gbawe, Accra</p>
                   <p>Ghana</p>
@@ -89,7 +89,7 @@ function Contact() {
               <div className="contact-info-card">
                 <div className="contact-info-card__icon contact-info-card__icon--yellow">📞</div>
                 <div>
-                  <h4>Phone</h4>
+                  <h3>Phone</h3>
                   <a href="tel:0244770553">0244 770 553</a>
                   <a href="tel:0243263959">0243 263 959</a>
                 </div>
@@ -98,7 +98,7 @@ function Contact() {
               <div className="contact-info-card">
                 <div className="contact-info-card__icon contact-info-card__icon--pink">✉️</div>
                 <div>
-                  <h4>Email</h4>
+                  <h3>Email</h3>
                   <a href="mailto:winnersfamilyschool123@gmail.com">
                     winnersfamilyschool123@gmail.com
                   </a>
@@ -108,7 +108,7 @@ function Contact() {
               <div className="contact-info-card">
                 <div className="contact-info-card__icon contact-info-card__icon--blue">🕐</div>
                 <div>
-                  <h4>School Hours</h4>
+                  <h3>School Hours</h3>
                   <p>Monday to Friday: 7:30am to 3:00pm</p>
                   <p>Office: 7:30am to 4:00pm</p>
                 </div>

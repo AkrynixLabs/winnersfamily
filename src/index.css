@@ -11,6 +11,10 @@
   --yellow-muted: #FFF8DC;
   --pink: #E91E63;
   --pink-light: #F06292;
+  --pink-text: #C2185B;   /* pink for small text on light backgrounds (meets WCAG AA) */
+  --pink-deep: #AD1457;   /* hover for pink text */
+  --yellow-text: #806000; /* dark gold for small text on light backgrounds (meets WCAG AA) */
+  --yellow-pale: #FFE8A3; /* light gold for small text on blue (meets WCAG AA) */
   --pink-muted: #FCE4EC;
 
   /* Neutral */
@@ -152,7 +156,7 @@ a { color: var(--blue); }
   font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--pink);
+  color: var(--pink-text);
   margin-bottom: 12px;
 }
 
@@ -186,7 +190,7 @@ a { color: var(--blue); }
 }
 
 .pill--yellow { background: var(--yellow-muted); color: #7A6000; }
-.pill--pink { background: var(--pink-muted); color: var(--pink); }
+.pill--pink { background: var(--pink-muted); color: var(--pink-text); }
 .pill--blue { background: #E3F0FF; color: var(--blue-deep); }
 
 /* ── Divider stripe ──────────────────────────────────── */
@@ -207,4 +211,39 @@ a { color: var(--blue); }
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* ── Accessibility ───────────────────────────────────── */
+
+/* A clear focus ring on every link, button and field for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* on dark/blue/photo backgrounds the ring is yellow */
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.hero :focus-visible,
+.image-hero :focus-visible,
+.contact-hero :focus-visible,
+.lightbox :focus-visible {
+  outline-color: var(--yellow);
+}
+
+/* <main> receives focus after a page change (for screen readers); no ring needed */
+main:focus {
+  outline: none;
+}
+
+/* Respect the "reduce motion" setting: no animations or smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

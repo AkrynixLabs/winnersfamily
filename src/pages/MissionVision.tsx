@@ -73,7 +73,7 @@ function MissionVision() {
                 >
                   <span className="value-card__num">{v.num}</span>
                   <div>
-                    <h4>{v.title}</h4>
+                    <h3>{v.title}</h3>
                     <p>{v.desc}</p>
                   </div>
                 </div>

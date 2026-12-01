@@ -371,7 +371,7 @@
   font-family: var(--heading);
   font-weight: 700;
   font-size: 14px;
-  color: var(--pink);
+  color: var(--pink-text);
   text-decoration: none;
   white-space: nowrap;
   padding-bottom: 4px;
@@ -380,7 +380,7 @@
 }
 
 .gallery-preview__link:hover {
-  color: var(--pink-light);
+  color: var(--pink-deep);
   transform: translateX(4px);
 }
 
@@ -463,7 +463,7 @@
   align-items: center;
 }
 
-.overview__content .section-label { color: var(--pink); }
+.overview__content .section-label { color: var(--pink-text); }
 
 .overview__body {
   color: var(--text-light);
@@ -508,11 +508,11 @@
   transform: scale(1.1) rotate(-4deg);
 }
 
-.pillar__icon--yellow { background: var(--yellow-muted); color: #B88A00; }
-.pillar__icon--pink { background: var(--pink-muted); color: var(--pink); }
+.pillar__icon--yellow { background: var(--yellow-muted); color: var(--yellow-text); }
+.pillar__icon--pink { background: var(--pink-muted); color: var(--pink-text); }
 .pillar__icon--blue { background: #E3F0FF; color: var(--blue); }
 
-.pillar__text h4 { margin: 0 0 4px; font-size: 15px; }
+.pillar__text h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
 .pillar__text p { font-size: 14px; color: var(--text-light); margin: 0; }
 
 .overview__visual {
@@ -541,7 +541,7 @@
 .overview-card--wide { grid-column: 1 / -1; }
 .overview-card--blue { background: var(--blue); color: #fff; border-color: var(--blue); }
 .overview-card--yellow { background: var(--yellow); border-color: var(--yellow); }
-.overview-card--pink { background: var(--pink); color: #fff; border-color: var(--pink); }
+.overview-card--pink { background: var(--pink-text); color: #fff; border-color: var(--pink-text); }
 
 .overview-card__number {
   font-family: var(--heading);
@@ -557,7 +557,7 @@
 .overview-card__label {
   font-size: 14px;
   font-weight: 500;
-  opacity: 0.85;
+  opacity: 0.92;
 }
 
 .overview-card--wide .overview-card__number { font-size: 28px; }
@@ -651,8 +651,8 @@
   margin-bottom: 14px;
 }
 
-.level-card__badge--yellow { background: var(--yellow-muted); color: #B88A00; }
-.level-card__badge--pink { background: var(--pink-muted); color: var(--pink); }
+.level-card__badge--yellow { background: var(--yellow-muted); color: var(--yellow-text); }
+.level-card__badge--pink { background: var(--pink-muted); color: var(--pink-text); }
 .level-card__badge--blue { background: #E3F0FF; color: var(--blue); }
 
 .level-card h3 {
@@ -682,7 +682,7 @@
   text-decoration: none;
 }
 
-.level-card--yellow .level-card__link { color: #B88A00; }
+.level-card--yellow .level-card__link { color: var(--yellow-text); }
 
 .level-card__link svg {
   transition: transform 0.25s ease;

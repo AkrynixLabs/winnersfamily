@@ -81,6 +81,10 @@ React 19 + TypeScript + Vite SPA, no backend. Routing is client-side via `react-
 | `--yellow-bright` | `#FFD740` | Hover state for yellow |
 | `--pink` | `#E91E63` | Secondary accent, highlights |
 | `--pink-light` | `#F06292` | Lighter pink for hover/tint |
+| `--pink-text` | `#C2185B` | Pink for small text on light backgrounds (WCAG AA) |
+| `--pink-deep` | `#AD1457` | Hover for pink text |
+| `--yellow-text` | `#806000` | Dark gold for small text on light backgrounds (WCAG AA) |
+| `--yellow-pale` | `#FFE8A3` | Light gold for small text on blue (WCAG AA) |
 | `--text` | `#2D3142` | Body text |
 | `--text-h` | `#0D1B3E` | Heading text |
 | `--bg` | `#F8F9FC` | Page background |
@@ -91,6 +95,13 @@ React 19 + TypeScript + Vite SPA, no backend. Routing is client-side via `react-
 - `--heading` (Poppins 600/700/800) for headings, display numbers, buttons and labels
 - `--sans` (Inter 300–700) for body text and everything else
 - No italics (no italic font files are loaded) and no other font families
+
+## Accessibility
+
+- Text must meet WCAG AA contrast (4.5:1, or 3:1 for large text). Bright `--pink`/`--yellow` are for backgrounds, buttons and large display numbers; use `--pink-text` / `--yellow-text` for small text on light backgrounds and `--yellow-pale` on blue.
+- Decorative `<svg>` icons get `aria-hidden="true"`; icon-only buttons need an `aria-label`.
+- Keep heading levels in order (h1 → h2 → h3); add new pages to `PAGE_TITLES` in `Layout.tsx`.
+- Don't add `href="#"` placeholder links.
 
 ## Copy guidelines
 

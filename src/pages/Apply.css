@@ -41,7 +41,7 @@
 .apply-form__error {
   margin-top: 16px;
   font-size: 14px;
-  color: var(--pink);
+  color: var(--pink-text);
 }
 
 .apply-form__section {

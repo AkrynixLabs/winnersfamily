@@ -98,7 +98,8 @@
   margin-bottom: 8px;
 }
 
-.spotlight-card--yellow .spotlight-card__role { color: #B88A00; }
+.spotlight-card--yellow .spotlight-card__role { color: var(--yellow-text); }
+.spotlight-card--pink .spotlight-card__role { color: var(--pink-text); }
 
 .spotlight-card__body p {
   margin: 0;

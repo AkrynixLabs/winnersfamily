@@ -57,21 +57,21 @@ function Admissions() {
               <div className="intake-card">
                 <div className="intake-card__icon intake-card__icon--yellow">🌱</div>
                 <div>
-                  <h4>Preschool Entry</h4>
+                  <h3>Preschool Entry</h3>
                   <p>Crèche · Nursery · KG 1 & 2. No prior schooling required</p>
                 </div>
               </div>
               <div className="intake-card">
                 <div className="intake-card__icon intake-card__icon--pink">📚</div>
                 <div>
-                  <h4>Primary Entry</h4>
+                  <h3>Primary Entry</h3>
                   <p>Basic 1 – 6. Placement based on age and assessment</p>
                 </div>
               </div>
               <div className="intake-card">
                 <div className="intake-card__icon intake-card__icon--blue">🎓</div>
                 <div>
-                  <h4>JHS Entry</h4>
+                  <h3>JHS Entry</h3>
                   <p>Form 1 – 3. Transfer students accepted with prior school records</p>
                 </div>
               </div>
@@ -92,7 +92,7 @@ function Admissions() {
             {STEPS.map((step) => (
               <div className="step-card" key={step.num}>
                 <div className={`step-card__num ${step.numClass}`}>{step.num}</div>
-                <h4>{step.title}</h4>
+                <h3>{step.title}</h3>
                 <p>{step.desc}</p>
               </div>
             ))}

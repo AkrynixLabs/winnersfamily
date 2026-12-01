@@ -93,8 +93,8 @@
   margin-bottom: 6px;
 }
 
-.level-preview--yellow .level-preview__badge { color: #B88A00; }
-.level-preview--pink .level-preview__badge { color: var(--pink); }
+.level-preview--yellow .level-preview__badge { color: var(--yellow-text); }
+.level-preview--pink .level-preview__badge { color: var(--pink-text); }
 .level-preview--blue .level-preview__badge { color: var(--blue); }
 
 .level-preview h3 {
@@ -170,12 +170,12 @@
   margin-bottom: 8px;
 }
 
-.term-card__number--yellow { color: var(--yellow); }
-.term-card__number--pink { color: var(--pink-light); }
-.term-card__number--blue { color: #90CAF9; }
+.term-card__number--yellow { color: var(--yellow-bright); }
+.term-card__number--pink { color: var(--pink-muted); }
+.term-card__number--blue { color: #BBDEFB; }
 
 .term-card h3 { color: #fff; margin-bottom: 6px; }
-.term-card p { color: rgba(255,255,255,0.65); font-size: 14px; margin: 0; }
+.term-card p { color: rgba(255,255,255,0.85); font-size: 14px; margin: 0; }
 
 /* ── Responsive ──────────────────────────────────────── */
 

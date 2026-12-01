@@ -89,8 +89,8 @@
 
 .chapter-row:last-child { padding-bottom: 0; }
 
-.chapter-row--yellow { --row-color: #B88A00; --row-tint: var(--yellow-muted); }
-.chapter-row--pink { --row-color: var(--pink); --row-tint: var(--pink-muted); }
+.chapter-row--yellow { --row-color: var(--yellow-text); --row-tint: var(--yellow-muted); }
+.chapter-row--pink { --row-color: var(--pink-text); --row-tint: var(--pink-muted); }
 .chapter-row--blue { --row-color: var(--blue); --row-tint: #E3F0FF; }
 
 .chapter-row__rail {

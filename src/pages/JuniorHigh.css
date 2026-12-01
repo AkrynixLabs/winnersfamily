@@ -32,8 +32,8 @@
   margin-bottom: 16px;
 }
 
-.level-badge--yellow { background: var(--yellow-muted); color: #B88A00; }
-.level-badge--pink { background: var(--pink-muted); color: var(--pink); }
+.level-badge--yellow { background: var(--yellow-muted); color: var(--yellow-text); }
+.level-badge--pink { background: var(--pink-muted); color: var(--pink-text); }
 .level-badge--blue { background: #E3F0FF; color: var(--blue); }
 
 /* ── Content section ─────────────────────────────────── */
@@ -175,14 +175,14 @@
   font-family: var(--heading);
   font-weight: 700;
   font-size: 14px;
-  color: var(--pink);
+  color: var(--pink-text);
   text-decoration: none;
   transition: color 0.2s, transform 0.2s;
   display: inline-block;
 }
 
 .level-next__link:hover {
-  color: var(--pink-light);
+  color: var(--pink-deep);
   transform: translateX(4px);
 }
 

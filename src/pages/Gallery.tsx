@@ -515,6 +515,17 @@ function Gallery() {
   const albumRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)
   const touchX = useRef<number | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const lbOpen = lbIndex !== null
+
+  // Accessible dialog: focus the close button on open, and return focus to the photo
+  // that opened it on close
+  useEffect(() => {
+    if (!lbOpen) return
+    const opener = document.activeElement as HTMLElement | null
+    dialogRef.current?.querySelector<HTMLElement>('.lightbox__close')?.focus()
+    return () => opener?.focus()
+  }, [lbOpen])
 
   const current = lbIndex === null ? null : ITEMS[lbIndex]
 
@@ -561,6 +572,15 @@ function Gallery() {
   useEffect(() => {
     if (lbIndex === null) return
     function onKeyDown(e: KeyboardEvent) {
+      // keep Tab inside the dialog while it is open
+      if (e.key === 'Tab' && dialogRef.current) {
+        const items = [...dialogRef.current.querySelectorAll<HTMLElement>('button')]
+        const first = items[0], last = items[items.length - 1]
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+        else if (!dialogRef.current.contains(document.activeElement)) { e.preventDefault(); first.focus() }
+        return
+      }
       if (e.key === 'Escape') setLbIndex(null)
       else if (e.key === 'ArrowLeft') go(-1)
       else if (e.key === 'ArrowRight') go(1)
@@ -598,7 +618,7 @@ function Gallery() {
                   <img src={item.src} alt={item.alt} width={item.w} height={item.h} loading="lazy" decoding="async" />
                   <span className="album__shade" aria-hidden="true">
                     <span className="album__zoom">
-                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
                     </span>
                   </span>
                 </span>
@@ -611,6 +631,7 @@ function Gallery() {
       {/* ── Lightbox ── */}
       {current && lbIndex !== null && (
         <div
+          ref={dialogRef}
           className="lightbox"
           onClick={() => setLbIndex(null)}
           role="dialog"
@@ -625,9 +646,9 @@ function Gallery() {
           }}
         >
           <div className="lightbox__top" onClick={(e) => e.stopPropagation()}>
-            <span className="lightbox__counter">{lbIndex + 1} / {ITEMS.length}</span>
-            <button className="lightbox__close" aria-label="Close" onClick={() => setLbIndex(null)}>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            <span className="lightbox__counter" aria-live="polite">{lbIndex + 1} / {ITEMS.length}</span>
+            <button type="button" className="lightbox__close" aria-label="Close photo viewer" onClick={() => setLbIndex(null)}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
           </div>
 
@@ -636,7 +657,7 @@ function Gallery() {
             aria-label="Previous photo"
             onClick={(e) => { e.stopPropagation(); go(-1) }}
           >
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
           </button>
 
           <div className="lightbox__stage" onClick={(e) => e.stopPropagation()}>
@@ -653,7 +674,7 @@ function Gallery() {
             aria-label="Next photo"
             onClick={(e) => { e.stopPropagation(); go(1) }}
           >
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
           </button>
 
           <div className="lightbox__thumbs" ref={thumbsRef} onClick={(e) => e.stopPropagation()}>

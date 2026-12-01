@@ -33,7 +33,7 @@
   align-items: start;
 }
 
-.mission__content .section-label { color: var(--pink); }
+.mission__content .section-label { color: var(--pink-text); }
 
 .mission__lead {
   font-weight: 500;
@@ -101,7 +101,7 @@
 .value-card--pink .value-card__num { color: var(--pink); }
 .value-card--blue .value-card__num { color: var(--blue); }
 
-.value-card h4 { margin: 0 0 6px; font-size: 16px; }
+.value-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
 .value-card p { margin: 0; font-size: 14px; color: var(--text-light); line-height: 1.6; }
 
 /* ── Vision ──────────────────────────────────────────── */

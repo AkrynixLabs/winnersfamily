@@ -290,28 +290,28 @@ function Home() {
               <div className="overview__pillars">
                 <div className="pillar">
                   <div className="pillar__icon pillar__icon--yellow">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="6" /><path d="M8.7 13.9L7 23l5-3 5 3-1.7-9.1" /></svg>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="6" /><path d="M8.7 13.9L7 23l5-3 5 3-1.7-9.1" /></svg>
                   </div>
                   <div className="pillar__text">
-                    <h4>Academic Excellence</h4>
+                    <h3>Academic Excellence</h3>
                     <p>Strong BECE results and consistent performance across all levels.</p>
                   </div>
                 </div>
                 <div className="pillar">
                   <div className="pillar__icon pillar__icon--pink">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.7z" /></svg>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.7z" /></svg>
                   </div>
                   <div className="pillar__text">
-                    <h4>Whole-Child Development</h4>
+                    <h3>Whole-Child Development</h3>
                     <p>Sports, arts, and character development alongside core academics.</p>
                   </div>
                 </div>
                 <div className="pillar">
                   <div className="pillar__icon pillar__icon--blue">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
                   </div>
                   <div className="pillar__text">
-                    <h4>Family Partnership</h4>
+                    <h3>Family Partnership</h3>
                     <p>Active parent involvement and regular progress communication.</p>
                   </div>
                 </div>
@@ -352,7 +352,7 @@ function Home() {
                 <p>{level.desc}</p>
                 <Link to="/academics" className="level-card__link">
                   Explore level
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
                 </Link>
               </div>
             ))}
